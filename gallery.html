@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Photo Gallery</title>
+  <link rel="stylesheet" href="gaya.css">
+  <style>body{padding:18px;background:#f6edf3}</style>
+</head>
+<body>
+  <div id="hedlinecontainer">
+    <div id="shine">Photo Gallery</div>
+  </div>
+
+  <div class="full-gallery">
+    <h1>Your Captured Photos</h1>
+    <p style="text-align:center;color:#444;">Click a photo to view it larger. Use the download button to save.</p>
+    <div class="thumb-grid" id="thumb-grid"></div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="box">
+      <button class="close" id="overlay-close">✕</button>
+      <img id="overlay-img" src="" alt="preview">
+      <div class="actions">
+        <a id="overlay-download" class="download-btn" href="#" download>Download Photo</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="gallery.js"></script>
+</body>
+</html>

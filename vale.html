@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine's Day Flip Book</title>
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+
+  <div id="hedlinecontainer">
+    <div id="shine">Happy Valentine's Day💞</div>
+  </div>
+  
+
+  <!-- slideshow (rotating gallery) -->
+  <div class="gallery" id="gallery-slideshow">
+    <!-- images populated from photobooth storage -->
+  </div>
+
+    <div class="message">
+      <h2>To Curry</h2>
+      <p>hii, happy valentine's day curryy... today is February 5th. i finished doing the rundown code, ill send it to u later after i hosted it, happy valentine's day, this is my first time ngerayain, biasanya mah cuma "valentine's titit, pacaran tai anjg" but now i have u :3 and i lovee u soo mucchh :P i hope u enjoy today. i hope ure happyy</p>
+      <p>having u is one of the best things that ever happened to me, for the last 9 months... i feel like u really changed me (not phisycally ofc, me always 'on progress' lmao, sory tho) but fr, aku kerasa lebih mateng aja, dari sifat, how i act, gimana caraku menghadapi suatu hal. even tho gak se sempurna itu, but u changed me in a good way... and thank u so muchh, i loveee u soo muchh </p>
+      <p>and u know... at some point i feel like "damn, i did it... i did my best for my bf" but in the other side i feel like... im failed as a bf... "what if i didn't,  what if he didnt like what i gave". what if i cant give u what u want, what if i cant afford the things u want. i wanna build something for our future, so we can be financially stable. but now, im afraid i cant do it. ure right... im not readyy to marry u, i gotta make more money than what i made rn. and yeah... im sorryy if this valentine's day is not like what u expected bcz of my financial or my plan doesnt work... i really hope ure enjoying today</p>
+      <p>i hope we can celebrate valentine's day together for the next years, and i hope we can celebrate it in a better way than this year, i hope we can have a better future together, and i hope we can be happy together for the rest of our lives. i loveee u soo muchh curry, happy valentine's day again :3</p>
+    </div>
+
+      <div class="message placeholder" id="mid-placeholder">
+    <h2>First ever Virtual Valentine!</h2>
+    <p>Hiii!! im soo sorrry that u had an accident on thursday morn, sedih kamu nya kesakitan :( but yeah... things happened but the show must go on! mungkin kita gak bersama sebelahan, tapi aku akan membawamu menjelajah 👀! areeeeeeeeee uuuuu reaaaadyyyyyyyy???????</p>
+    <p>akuuu udh otww yaaa! kalau kamu udh readyy, just press the button!</p>
+    <div style="text-align:center;margin-top:16px;">
+      <a href="adventure.html" class="view-gallery-link" style="background:#ff6b9d;">🗺️ Start Adventure</a>
+    </div>
+  </div>
+
+  <!-- photobooth section -->
+  <div id="photobooth-header">
+    <div id="photobooth-shine">Photobooth Time!!</div>
+     <div id="photobooth-sub">Kamu masih bisa foto foto disini btw :3</div>
+  </div>
+
+  <div class="photobooth">
+    <div class="camera-wrapper">
+      <div class="camera-area">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+      </div>
+      <button id="take-photo" class="camera-button" disabled>📷</button>
+    </div>
+    <div class="controls">
+      <button id="start-camera">Open Camera</button>
+      <button id="clear-gallery">Clear Gallery</button>
+      <label style="display:flex;align-items:center;gap:6px;">
+        <input type="checkbox" id="mirror-toggle">
+        <span>Mirror preview</span>
+      </label>
+    </div>
+        <div style="display:flex;justify-content:center;margin-top:18px;">
+      <a href="gallery.html" class="view-gallery-link" style="margin-right:10px;">View Full Gallery & Download Photos</a>
+    </div>
+  </div>
+
+
+
+  <script src="photobooth.js"></script>
+
+</body>
+</html>

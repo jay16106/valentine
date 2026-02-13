@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Adventure - Valentine's Day</title>
+  <link rel="stylesheet" href="gaya.css">
+</head>
+<body class="adventure-body">
+  
+  <div class="adventure-container">
+
+    <!-- STEP 1: DOOR/ENTRANCE -->
+    <div class="adventure-step" id="step-door" data-step="0">
+      <div class="door-section">
+        <div class="door-container">
+          <div class="door"></div>
+        </div>
+        <h1 class="door-text">hii, mau berangkat skrng? 🚪✨</h1>
+        <button class="btn-primary" onclick="goToStep(1)">Start Adventure 🗺️</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: PARK -->
+    <div class="adventure-step" id="step-park" data-step="1" style="display: none;">
+      <div class="park-section">
+        <div class="location-card">
+          <h2>🌳 Jalan jalan bentar yaaa! 🌳</h2>
+          <p>muter taman bentar yaa, kamu tau gak ini taman apaa?? 👀</p>
+          <img src="assets/images/park.jpeg" alt="park" class="location-img" style="max-width:600px;width:100%;height:auto;border-radius:12px;">
+          <button class="btn-primary" onclick="goToStep(2)">Next Destination 🚀</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: PHOTOBOOTH -->
+    <div class="adventure-step" id="step-photobooth" data-step="2" style="display: none;">
+      <div class="photobooth-section">
+        <h1 class="photobooth-title">📸 Photobooth Time!! 📸</h1>
+        <p class="photobooth-subtitle">mau papnya dong kakk💕</p>
+        
+        <div class="photobooth-container">
+          <div class="camera-wrapper">
+            <div class="camera-area">
+              <video id="adventure-video" autoplay playsinline></video>
+              <canvas id="adventure-canvas" style="display:none;"></canvas>
+            </div>
+            <button id="take-adventure-photo" class="camera-button" disabled>📷</button>
+          </div>
+          <div class="controls">
+            <button id="start-adventure-camera">Open Camera</button>
+            <button id="clear-adventure-gallery">Clear Gallery</button>
+            <label style="display:flex;align-items:center;gap:6px;">
+              <input type="checkbox" id="adventure-mirror-toggle">
+              <span>Mirror preview</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="photobooth-gallery" class="gallery-thumbs"></div>
+
+        <button class="btn-primary" onclick="goToStep(3)">Next Destination 🍽️</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: FANCY DINNER -->
+    <div class="adventure-step" id="step-dinner" data-step="3" style="display: none;">
+      <div class="dinner-section">
+        <div class="dinner-bg">
+          <div class="menu-book">
+            <div class="menu-cover">
+              <h3>Menu Malam Ini</h3>
+              <ul class="menu-list">
+                <li>🥩 Steak With Halal Wine Sauce</li>
+                <li>🍛 Expensive Curry</li>
+                <li>🍷 Premium Tea Selection</li>
+                <li>🍰 Ur Fav Cheesecake</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="dinner-card">
+          <h2>🍽️ Romantic Dinner 🍽️</h2>
+          <p>Time for a fancy dinner together...</p>
+          <img src="assets/images/fitcheck.png" alt="you at the restaurant" class="fitcheck-photo" style="max-width:400px;width:100%;height:auto;border-radius:12px;margin:20px 0;box-shadow:0 5px 15px rgba(0,0,0,0.1);">
+          <p style="color:#d81b60;font-size:16px;line-height:1.8;margin:20px 0;font-style:italic;">i took a photo of u di restonya, u look soo pretty, cold and gorgess :3 📸💕</p>
+          <button class="btn-primary" onclick="showFoodMenu()">I ordered food for us 🍴</button>
+        </div>
+      </div>
+
+      <!-- Food Menu Pop-up -->
+      <div id="food-modal" class="modal" style="display: none;">
+        <div class="modal-content food-menu">
+          <button class="close-modal" onclick="closeFoodMenu()">✕</button>
+          <h3>🍽️ Dinner Menu 🍽️</h3>
+          <div class="menu-items" id="menu-items-container">
+            <div class="menu-item" onclick="eatFood(this)">🥩 Steak with Halal Wine Sauce</div>
+            <div class="menu-item" onclick="eatFood(this)">🍛 Expensive Curry</div>
+            <div class="menu-item" onclick="eatFood(this)">🍷 Premium Tea Selection</div>
+            <div class="menu-item" onclick="eatFood(this)">🍰 Ur Fav Cheesecake</div>
+          </div>
+          <p style="text-align: center; font-style: italic; color: #d81b60;" id="food-message">(click to eat) di abisiinn yaaa sayaangg 💕</p>
+          <button class="btn-primary" id="continue-dinner-btn" style="display: none;" onclick="goToStep(4)">Continue to Next Destination 🌙</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: STARS -->
+    <div class="adventure-step" id="step-stars" data-step="4" style="display: none;">
+      <div class="stars-section">
+        <img src="assets/images/nightsky.gif" alt="night sky" class="nightsky-gif" />
+        <div class="stars-card">
+          <h2>⭐ Starring at the Skies ⭐</h2>
+          <p>i dont wanna go home yet curry... lets sit here while staring at the skies</p>
+          <p class="stars-message">langitnya cantik bgt, kamuu jugaaa hehehe 💫</p>
+          <button class="btn-primary" onclick="showGiftPopup()">Yuk Pulang 🏠</button>
+        </div>
+      </div>
+
+      <!-- Gift Popup -->
+      <div id="gift-modal" class="modal" style="display: none;">
+        <div class="modal-content gift-content">
+          <h2>hol on... sebelom kita pulang, i have something for u 🎁</h2>
+          <div class="gift-container" id="gift-container">
+            <div class="gift-box">
+              <button class="reveal-btn" onclick="revealBouquet()">Click to Reveal 🎀</button>
+            </div>
+          </div>
+          <div id="bouquet-reveal" style="display: none;">
+            <div class="bouquet-animation">
+              <img src="assets/images/flowers.png" alt="bouquet" class="bouquet-image">
+            </div>
+            <p style="text-align: center; color: #d81b60; font-size: 16px; line-height: 1.8; margin: 30px 0;">
+              this for u, sorryy yaa akuu beluum bisaa ngasih di real life.... nanti kedepannya akuu bakal usahain beliin kamu, tapi gabakall aku kasih tau kapan (kayaknya gadalam waktu dekat sowwyy :< )
+            </p>
+            <button class="btn-primary" onclick="goToStep(5)">ok kita pulang 💕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6: ENDING -->
+    <div class="adventure-step" id="step-ending" data-step="5" style="display: none;">
+      <div class="ending-section">
+        <div class="ending-animation">
+          <h1>✨ Adventure Complete! ✨</h1>
+          <p>Takutnya kamu dicariin... yuk pulang ke rumah 🏡</p>
+          <div class="hearts-animation" id="hearts-container"></div>
+          <button class="btn-primary" onclick="window.location.href='vale.html'">Back to Home 💕</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="adventure.js"></script>
+
+</body>
+</html>
